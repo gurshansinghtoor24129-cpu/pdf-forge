@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PDFForge — Pro PDF Toolbox</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<!-- pdf-lib for PDF manipulation -->
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+<body class="light">
+
+<header class="topbar">
+  <div class="left">
+    <img src="assets/logo-placeholder.png" alt="logo" class="logo"/>
+    <div class="brand">
+      <div class="title">PDFForge</div>
+      <div class="subtitle">Make • Edit • Convert — In your browser</div>
+    </div>
+  </div>
+  <div class="right">
+    <button id="themeToggle" class="icon-btn" title="Toggle theme">🌗</button>
+    <button id="proBtn" class="btn btn-ghost">Pro</button>
+  </div>
+</header>
+
+<main class="main">
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Professional PDF tools — <span class="accent">faster</span>, <span class="accent2">safer</span>, in your browser</h1>
+      <p class="lead">Merge, split, compress, convert images & text to PDF, rotate and reorder pages — all client-side. No uploads.</p>
+      <div class="quick-actions">
+        <label class="dropzone">
+          <input id="pdfFiles" type="file" accept=".pdf" multiple hidden>
+          <div>Upload PDFs</div>
+        </label>
+        <label class="dropzone">
+          <input id="imgFiles" type="file" accept="image/*" multiple hidden>
+          <div>Upload Images</div>
+        </label>
+        <button id="btnImg2Pdf" class="btn btn-primary">Images → PDF</button>
+      </div>
+      <div class="note">Tip: Use Chrome on desktop for best experience. Files stay on your device.</div>
+    </div>
+    <div class="hero-right" id="toolsPanel">
+      <!-- Tool cards will be injected here -->
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div class="controls">
+      <div class="control-row">
+        <label>Extract pages (e.g., 1-3,5): <input id="extractRange" placeholder="1-3,5"/></label>
+        <label>Rotate degrees: <input id="rotateDeg" placeholder="90"/></label>
+        <label>Compress scale (0.3-1): <input id="compressScale" placeholder="0.6"/></label>
+      </div>
+      <div class="control-row">
+        <textarea id="textInput" rows="4" placeholder="Paste text to convert into a PDF..."></textarea>
+      </div>
+      <div class="control-row actions-row">
+        <button id="btnMerge" class="btn btn-primary">Merge PDFs</button>
+        <button id="btnExtract" class="btn">Extract</button>
+        <button id="btnRotate" class="btn">Rotate</button>
+        <button id="btnReorder" class="btn">Reorder</button>
+        <button id="btnCompress" class="btn">Compress</button>
+        <button id="btnPreview" class="btn btn-ghost">Preview</button>
+        <button id="btnClear" class="btn btn-ghost">Clear</button>
+      </div>
+    </div>
+
+    <div class="output">
+      <div id="status" class="status">No files loaded.</div>
+      <div id="previewArea"></div>
+      <a id="downloadLink" class="btn btn-primary" style="display:none;">Download Result</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div>© <span id="year"></span> PDFForge • Built for creators</div>
+  <div class="footer-links"><a href="#" id="aboutLink">About</a> • <a href="#" id="helpLink">Help</a></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
